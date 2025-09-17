@@ -1,0 +1,106 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee List</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 10px;
+            background-color: #007bff;
+            color: #fff !important;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #f9f9f9;
+            margin-bottom: 12px;
+            padding: 12px 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .actions a {
+            margin-left: 10px;
+            color: #dc3545;
+        }
+
+        .actions a:first-child {
+            color: #28a745;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-actions">
+            <h2>Employee List</h2>
+            <a href="{% url 'employee_create' %}" class="btn">Add Employee</a>
+        </div>
+        <ul>
+            {% for employee in employees %}
+            <li>
+                {{ employee.name }} - {{ employee.position }}
+                <div class="actions">
+                    <a href="{% url 'employee_update' employee.pk %}">Edit</a>
+                    <a href="{% url 'employee_delete' employee.pk %}">Delete</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        <br>
+        <a href="{% url 'logout' %}" class="btn">Logout</a>
+    </div>
+</body>
+</html> {% endcomment %}
